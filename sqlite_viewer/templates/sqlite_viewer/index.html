@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite Database Viewer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .db-icon { font-size: 2rem; }
+        .table-list { max-height: 400px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">🗄️ SQLite Database Viewer</span>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Upload Database</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ url_for('sqlite_viewer.upload_database') }}" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="database" class="form-label">Select SQLite file (.db, .sqlite, .sqlite3)</label>
+                                <input type="file" class="form-control" id="database" name="database" accept=".db,.sqlite,.sqlite3" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Upload & Open</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Open Existing Database</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ url_for('sqlite_viewer.open_database') }}" method="post">
+                            <div class="mb-3">
+                                <label for="db_path" class="form-label">Database file path</label>
+                                <input type="text" class="form-control" id="db_path" name="db_path" placeholder="/path/to/database.db" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">Open Database</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>About</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>This tool allows you to view and edit SQLite databases directly from your browser.</p>
+                        <ul>
+                            <li>Upload a SQLite database file or provide a path to an existing file</li>
+                            <li>Browse tables and view data with pagination</li>
+                            <li>Edit, add, or delete rows</li>
+                            <li>Execute custom SQL queries</li>
+                            <li>Export table data to CSV</li>
+                            <li>View database structure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
